@@ -68,7 +68,7 @@ export const users = pgTable('users', {
 
 export const accounts = pgTable('accounts', {
   id: serial('id').primaryKey(),
-  name: text('name').notNull(), // "MyInvestor joint"
+  name: text('name').notNull(), // "MyInvestor joint", chosen by whoever creates it
   broker: brokerEnum('broker').notNull(), // decides which importer to use
   baseCurrency: char('base_currency', { length: 3 }).notNull().default('EUR'),
   // Date of the starting position: the importer ignores earlier movements
@@ -91,6 +91,9 @@ export const accountMembers = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     role: memberRoleEnum('role').notNull().default('owner'),
+    // Each member can give the shared account their own name;
+    // when empty, accounts.name is shown.
+    displayName: text('display_name'),
   },
   (t) => [primaryKey({ columns: [t.accountId, t.userId] })],
 );

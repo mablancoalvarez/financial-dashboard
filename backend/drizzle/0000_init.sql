@@ -8,6 +8,7 @@ CREATE TABLE "account_members" (
 	"account_id" integer NOT NULL,
 	"user_id" integer NOT NULL,
 	"role" "member_role" DEFAULT 'owner' NOT NULL,
+	"display_name" text,
 	CONSTRAINT "account_members_account_id_user_id_pk" PRIMARY KEY("account_id","user_id")
 );
 --> statement-breakpoint
