@@ -1,13 +1,3 @@
-/**
- * Database schema.
- *
- * Each `pgTable` describes a PostgreSQL table. From this file,
- * `npm run db:generate` writes the SQL (CREATE TABLE...) into the `drizzle/` folder
- * and `npm run db:migrate` runs it against the database.
- *
- * The full design, with the reasoning behind each decision, lives in the
- * "Investment dashboard data model" document.
- */
 import {
   char,
   date,
