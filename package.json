@@ -1,0 +1,11 @@
+{
+  "name": "financial-dashboard",
+  "private": true,
+  "description": "Dashboard to track all your investments in one place",
+  "workspaces": [
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
