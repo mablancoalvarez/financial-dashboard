@@ -1,67 +1,68 @@
 # Financial Dashboard
 
-Plataforma para reunir en un solo sitio todas tus inversiones (acciones, ETFs, fondos, bitcoin, oro) repartidas entre varios brókers, y seguirlas día a día: cuánto pesa cada parte, cuánto ganas o pierdes y cómo evoluciona tu patrimonio.
+A platform that brings together all your investments (stocks, ETFs, funds, bitcoin, gold) spread across several brokers, and tracks them day by day: how much each part weighs, how much you are gaining or losing, and how your net worth evolves.
 
-Es también un proyecto de aprendizaje: se construye en pasos pequeños, y cada decisión se explica.
+It is also a learning project: it is built in small steps, and every decision is explained.
 
-## Estructura
+## Structure
 
 ```
 financial-dashboard/
-├── package.json          # raíz: agrupa los paquetes (npm workspaces)
-└── backend/              # API en Node + TypeScript
-    ├── drizzle.config.ts # configuración de Drizzle (dónde está el esquema, a qué base conectarse)
-    ├── drizzle/          # migraciones SQL generadas: se suben a git y se pueden leer
+├── package.json          # root: groups the packages (npm workspaces)
+└── backend/              # API in Node + TypeScript
+    ├── drizzle.config.ts # Drizzle settings (where the schema is, which database to connect to)
+    ├── drizzle/          # generated SQL migrations: committed to git and meant to be read
+    │   └── meta/         # Drizzle's bookkeeping (schema snapshots); generated, never edited by hand
     └── src/db/
-        ├── schema.ts     # las tablas, descritas en TypeScript
-        └── index.ts      # la conexión a la base de datos que usa el resto del backend
+        ├── schema.ts     # the tables, described in TypeScript
+        └── index.ts      # the database connection used by the rest of the backend
 ```
 
-El frontend (React) llegará en un PR posterior.
+The frontend (React) will come in a later PR.
 
-## Tecnologías y por qué
+## Tech choices and why
 
-| Pieza | Elección | Por qué |
+| Piece | Choice | Why |
 | --- | --- | --- |
-| Base de datos | PostgreSQL en [Neon](https://neon.com) (plan gratuito) | Plataforma online con varios usuarios; 1 GB gratis; no hay que instalar nada en local |
-| Acceso a la base de datos | [Drizzle ORM](https://orm.drizzle.team) | Las consultas se parecen a SQL y TypeScript avisa de errores de columnas |
-| Lenguaje | TypeScript en Node 22 | El mismo lenguaje en frontend y backend |
+| Database | PostgreSQL on [Neon](https://neon.com) (free plan) | Online multi-user platform; 1 GB free; nothing to install locally |
+| Database access | [Drizzle ORM](https://orm.drizzle.team) | Queries read like SQL, and TypeScript flags wrong column names |
+| Language | TypeScript on Node 22 | Same language for frontend and backend |
 
-Regla del proyecto: **coste cero**. Solo servicios y APIs gratuitos.
+Project rule: **zero cost**. Only free services and APIs.
 
-## Puesta en marcha
+## Getting started
 
-Necesitas **Node.js 22 o superior**. No hace falta Docker ni PostgreSQL en tu ordenador.
+You need **Node.js 22 or later**. No Docker and no local PostgreSQL required.
 
-1. Crea una cuenta gratuita en [Neon](https://neon.com) y un proyecto. Crea una rama `dev` para desarrollar (la rama `main` será la base de datos real).
-2. En Neon, copia la *connection string* de la rama `dev`.
-3. Instala las dependencias desde la raíz del repositorio:
+1. Create a free [Neon](https://neon.com) account and a project. Create a `dev` branch for development (the `main` branch will be the real database).
+2. In Neon, copy the connection string of the `dev` branch.
+3. Install dependencies from the repository root:
    ```bash
    npm install
    ```
-4. Crea tu archivo de configuración local y pega la connection string:
+4. Create your local config file and paste the connection string into it:
    ```bash
    cp backend/.env.example backend/.env
    ```
-   `.env` está en `.gitignore`: nunca se sube a GitHub porque lleva tu contraseña.
-5. Crea las tablas en Neon:
+   `.env` is in `.gitignore`: it is never pushed to GitHub because it contains your password.
+5. Create the tables in Neon:
    ```bash
    npm run db:migrate -w backend
    ```
-6. (Opcional) Mira las tablas: con `npm run db:studio -w backend`, en el editor web de Neon, o conectando pgAdmin con la misma connection string.
+6. (Optional) Browse the tables with `npm run db:studio -w backend`, in Neon's web editor, or by connecting pgAdmin with the same connection string.
 
-## Cómo cambiar la base de datos
+## Changing the database
 
-1. Edita `backend/src/db/schema.ts`.
-2. `npm run db:generate -w backend` compara el esquema con las migraciones anteriores y escribe un nuevo archivo `.sql` en `backend/drizzle/`.
-3. Revisa ese `.sql`: es exactamente lo que se ejecutará.
-4. `npm run db:migrate -w backend` lo aplica en la base de datos.
+1. Edit `backend/src/db/schema.ts`.
+2. `npm run db:generate -w backend` compares the schema with the last snapshot and writes a new `.sql` file in `backend/drizzle/`.
+3. Review that `.sql`: it is exactly what will run.
+4. `npm run db:migrate -w backend` applies it to the database.
 
-## Comandos
+## Commands
 
-| Comando | Qué hace |
+| Command | What it does |
 | --- | --- |
-| `npm run typecheck -w backend` | Comprueba los tipos de TypeScript |
-| `npm run db:generate -w backend` | Genera una migración SQL a partir de `schema.ts` |
-| `npm run db:migrate -w backend` | Aplica las migraciones pendientes |
-| `npm run db:studio -w backend` | Abre un visor de las tablas en el navegador |
+| `npm run typecheck -w backend` | Checks TypeScript types |
+| `npm run db:generate -w backend` | Generates a SQL migration from `schema.ts` |
+| `npm run db:migrate -w backend` | Applies pending migrations |
+| `npm run db:studio -w backend` | Opens a table browser in your web browser |

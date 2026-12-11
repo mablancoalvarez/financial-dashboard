@@ -1,17 +1,17 @@
 import { defineConfig } from 'drizzle-kit';
 
-// Lee backend/.env (si existe) para tener DATABASE_URL.
-// Node 22 lo trae de serie, así que no hace falta instalar "dotenv".
+// Load backend/.env (if present) to get DATABASE_URL.
+// Node 22 ships this built in, so there is no need to install "dotenv".
 try {
   process.loadEnvFile();
 } catch {
-  // Sin archivo .env: usamos las variables de entorno del sistema.
+  // No .env file: fall back to the system environment variables.
 }
 
 export default defineConfig({
   dialect: 'postgresql',
-  schema: './src/db/schema.ts', // dónde describimos las tablas
-  out: './drizzle', // dónde se guardan las migraciones SQL generadas
+  schema: './src/db/schema.ts', // where the tables are described
+  out: './drizzle', // where the generated SQL migrations are written
   dbCredentials: {
     url: process.env.DATABASE_URL!,
   },

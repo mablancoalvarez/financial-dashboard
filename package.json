@@ -1,7 +1,7 @@
 {
   "name": "financial-dashboard",
   "private": true,
-  "description": "Dashboard para seguir todas tus inversiones en un solo sitio",
+  "description": "Dashboard to track all your investments in one place",
   "workspaces": [
     "backend"
   ],
