@@ -18,6 +18,9 @@ financial-dashboard/
         ├── app.ts        # builds the Express app: middleware and routes
         ├── app.test.ts   # API tests (Vitest + Supertest), no database needed
         ├── routes/       # one file per group of endpoints
+        ├── auth/         # password hashing (and, later, tokens)
+        ├── users/        # UserRepository: all database access for users
+        ├── test/         # in-memory fakes used by the tests
         ├── middleware/   # shared request handling (404, errors)
         └── db/
             ├── schema.ts # the tables, described in TypeScript
@@ -33,6 +36,8 @@ The frontend (React) will come in a later PR.
 | Database | PostgreSQL on [Neon](https://neon.com) (free plan) | Online multi-user platform; 1 GB free; nothing to install locally |
 | Database access | [Drizzle ORM](https://orm.drizzle.team) | Queries read like SQL, and TypeScript flags wrong column names |
 | HTTP framework | [Express 5](https://expressjs.com) | The most widely used Node framework; runs on top of Node to define endpoints |
+| Validation | [Zod](https://zod.dev) | Checks request bodies and turns them into typed data |
+| Password hashing | Argon2id ([@node-rs/argon2](https://github.com/napi-rs/node-rs)) | Current OWASP recommendation; prebuilt, nothing to compile |
 | Tests | [Vitest](https://vitest.dev) + [Supertest](https://github.com/ladjs/supertest) | Fast, TypeScript out of the box; Supertest calls the API without opening a port |
 | Language | TypeScript on Node 22 | Same language for frontend and backend |
 

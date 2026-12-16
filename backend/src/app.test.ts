@@ -1,10 +1,11 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
+import { fakeUserRepository } from './test/fakes.js';
 
 describe('GET /api/health', () => {
   it('returns 200 when the database answers', async () => {
-    const app = createApp({ pingDatabase: async () => {} });
+    const app = createApp({ pingDatabase: async () => {}, users: fakeUserRepository() });
 
     const res = await request(app).get('/api/health');
 
@@ -17,6 +18,7 @@ describe('GET /api/health', () => {
       pingDatabase: async () => {
         throw new Error('connection refused');
       },
+      users: fakeUserRepository(),
     });
 
     const res = await request(app).get('/api/health');
@@ -28,7 +30,7 @@ describe('GET /api/health', () => {
 
 describe('unknown routes', () => {
   it('returns a JSON 404', async () => {
-    const app = createApp({ pingDatabase: async () => {} });
+    const app = createApp({ pingDatabase: async () => {}, users: fakeUserRepository() });
 
     const res = await request(app).get('/api/does-not-exist');
 
