@@ -13,9 +13,15 @@ financial-dashboard/
     ├── drizzle.config.ts # Drizzle settings (where the schema is, which database to connect to)
     ├── drizzle/          # generated SQL migrations: committed to git and meant to be read
     │   └── meta/         # Drizzle's bookkeeping (schema snapshots); generated, never edited by hand
-    └── src/db/
-        ├── schema.ts     # the tables, described in TypeScript
-        └── index.ts      # the database connection used by the rest of the backend
+    └── src/
+        ├── server.ts     # starts the API (the only file that opens the real database connection)
+        ├── app.ts        # builds the Express app: middleware and routes
+        ├── app.test.ts   # API tests (Vitest + Supertest), no database needed
+        ├── routes/       # one file per group of endpoints
+        ├── middleware/   # shared request handling (404, errors)
+        └── db/
+            ├── schema.ts # the tables, described in TypeScript
+            └── index.ts  # the database connection used by the rest of the backend
 ```
 
 The frontend (React) will come in a later PR.
@@ -26,6 +32,8 @@ The frontend (React) will come in a later PR.
 | --- | --- | --- |
 | Database | PostgreSQL on [Neon](https://neon.com) (free plan) | Online multi-user platform; 1 GB free; nothing to install locally |
 | Database access | [Drizzle ORM](https://orm.drizzle.team) | Queries read like SQL, and TypeScript flags wrong column names |
+| HTTP framework | [Express 5](https://expressjs.com) | The most widely used Node framework; runs on top of Node to define endpoints |
+| Tests | [Vitest](https://vitest.dev) + [Supertest](https://github.com/ladjs/supertest) | Fast, TypeScript out of the box; Supertest calls the API without opening a port |
 | Language | TypeScript on Node 22 | Same language for frontend and backend |
 
 Project rule: **zero cost**. Only free services and APIs.
@@ -49,7 +57,12 @@ You need **Node.js 22 or later**. No Docker and no local PostgreSQL required.
    ```bash
    npm run db:migrate -w backend
    ```
-6. (Optional) Browse the tables with `npm run db:studio -w backend`, in Neon's web editor, or by connecting pgAdmin with the same connection string.
+6. Start the API in development mode (restarts on every file change):
+   ```bash
+   npm run dev -w backend
+   ```
+   Then open http://localhost:3000/api/health. You should see `{"status":"ok","database":"ok"}`.
+7. (Optional) Browse the tables with `npm run db:studio -w backend`, in Neon's web editor, or by connecting pgAdmin with the same connection string.
 
 ## Changing the database
 
@@ -62,6 +75,9 @@ You need **Node.js 22 or later**. No Docker and no local PostgreSQL required.
 
 | Command | What it does |
 | --- | --- |
+| `npm run dev -w backend` | Starts the API and restarts it on every change |
+| `npm start -w backend` | Starts the API |
+| `npm test -w backend` | Runs the tests |
 | `npm run typecheck -w backend` | Checks TypeScript types |
 | `npm run db:generate -w backend` | Generates a SQL migration from `schema.ts` |
 | `npm run db:migrate -w backend` | Applies pending migrations |
