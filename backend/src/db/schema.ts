@@ -71,9 +71,8 @@ export const accounts = pgTable('accounts', {
   name: text('name').notNull(), // "MyInvestor joint", chosen by whoever creates it
   broker: brokerEnum('broker').notNull(), // decides which importer to use
   baseCurrency: char('base_currency', { length: 3 }).notNull().default('EUR'),
-  // Date of the starting position: the importer ignores earlier movements
-  // so it does not double count what the screenshot already includes.
   openingDate: date('opening_date'),
+  closedAt: timestamp('closed_at', { withTimezone: true }), // empty = open; set when the account is closed
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -123,7 +122,7 @@ export const transactions = pgTable('transactions', {
   id: serial('id').primaryKey(),
   accountId: integer('account_id')
     .notNull()
-    .references(() => accounts.id, { onDelete: 'cascade' }),
+    .references(() => accounts.id, { onDelete: 'restrict' }),
   // Empty for movements not tied to an asset (account interest).
   assetId: integer('asset_id').references(() => assets.id),
   type: transactionTypeEnum('type').notNull(),
