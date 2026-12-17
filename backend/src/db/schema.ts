@@ -23,22 +23,10 @@ export const brokerEnum = pgEnum('broker', ['myinvestor', 'revolut', 'other']);
 export const memberRoleEnum = pgEnum('member_role', ['owner', 'viewer']);
 
 /** What kind of product it is (the "vehicle"). */
-export const assetTypeEnum = pgEnum('asset_type', [
-  'stock',
-  'etf',
-  'fund',
-  'crypto',
-]);
+export const assetTypeEnum = pgEnum('asset_type', ['stock', 'etf', 'fund', 'crypto']);
 
 /** What the product holds. A gold ETF is type=etf but asset_class=gold. */
-export const assetClassEnum = pgEnum('asset_class', [
-  'equity',
-  'bond',
-  'gold',
-  'silver',
-  'crypto',
-  'cash',
-]);
+export const assetClassEnum = pgEnum('asset_class', ['equity', 'bond', 'gold', 'silver', 'crypto', 'cash']);
 
 export const transactionTypeEnum = pgEnum('transaction_type', [
   'opening', // starting position (e.g. loaded from a screenshot)
@@ -75,9 +63,7 @@ export const users = pgTable('users', {
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(), // never the plain-text password
   name: text('name').notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const accounts = pgTable('accounts', {
@@ -87,9 +73,7 @@ export const accounts = pgTable('accounts', {
   baseCurrency: char('base_currency', { length: 3 }).notNull().default('EUR'),
   openingDate: date('opening_date'),
   closedAt: timestamp('closed_at', { withTimezone: true }), // empty = open; set when the account is closed
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 /**
@@ -153,9 +137,7 @@ export const transactions = pgTable('transactions', {
   source: transactionSourceEnum('source').notNull(),
   // SHA-256 fingerprint of the transaction data: prevents importing it twice.
   fingerprint: text('fingerprint').notNull().unique(),
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 // ---------------------------------------------------------------------------
