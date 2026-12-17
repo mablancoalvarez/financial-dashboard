@@ -8,6 +8,13 @@
       "when": 1797004862617,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797503052325,
+      "tag": "0001_soft_delete_accounts",
+      "breakpoints": true
     }
   ]
 }
